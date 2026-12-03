@@ -1,3 +1,5 @@
+import net.minecraft.client.util.InputUtil;
+
 package com.titleforge;
 
 import net.minecraft.client.gui.DrawContext;
