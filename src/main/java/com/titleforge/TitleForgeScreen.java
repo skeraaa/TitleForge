@@ -383,8 +383,9 @@ return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
  public void tick() {
      super.tick();
      if (this.client != null && messageField != null && messageField.isFocused()) {
-         long handle = this.client.getWindow().getHandle();
-         if (InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_ENTER) || InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_KP_ENTER)) {
+         if (InputUtil.isKeyPressed(this.client.getWindow(), GLFW.GLFW_KEY_ENTER)
+        || InputUtil.isKeyPressed(this.client.getWindow(), GLFW.GLFW_KEY_KP_ENTER)) {
+
              sendAction();
          }
      }
