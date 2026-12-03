@@ -29,6 +29,7 @@ public class TitleForgeScreen extends Screen {
     private int listScroll = 0;
     private boolean showHistory = false;
     private int historyScroll = 0;
+    private boolean alreadySent = false;
 
     private TextFieldWidget searchField;
     private TextFieldWidget nameField;
@@ -321,6 +322,8 @@ cur.fadeOut = parseIntSafe(fadeOutField, 20);
 ForgeStorage.saveTemplates();
 }
 private void sendAction() {
+if (alreadySent) return;
+alreadySent = true;
 saveFieldsToTemplate();
 if (messageField == null) return;
 String raw = messageField.getText();
@@ -393,7 +396,6 @@ return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
 
 @Override
 public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-this.renderBackground(context, mouseX, mouseY, delta);
 super.render(context, mouseX, mouseY, delta);
 int mainX = 145 + 24;
 if (showHistory) {
