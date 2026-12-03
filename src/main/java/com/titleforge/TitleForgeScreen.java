@@ -379,14 +379,17 @@ return true;
 }
 return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
 }
-@Override
-public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-if ((keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) && messageField != null && messageField.isFocused()) {
-sendAction();
-return true;
-}
-return super.keyPressed(keyCode, scanCode, modifiers);
-}
+ @Override
+ public void tick() {
+     super.tick();
+     if (this.client != null && messageField != null && messageField.isFocused()) {
+         long handle = this.client.getWindow().getHandle();
+         if (InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_ENTER) || InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_KP_ENTER)) {
+             sendAction();
+         }
+     }
+ }
+
 @Override
 public void render(DrawContext context, int mouseX, int mouseY, float delta) {
 this.renderBackground(context, mouseX, mouseY, delta);
