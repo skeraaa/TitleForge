@@ -18,7 +18,7 @@ public class TitleForgeClient implements ClientModInitializer {
                 "key.titleforge.open",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_G,
-                "category.titleforge"
+                KeyBinding.Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
