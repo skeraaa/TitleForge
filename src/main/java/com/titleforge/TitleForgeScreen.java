@@ -341,7 +341,7 @@ this.client.getNetworkHandler().sendChatCommand(
 );
 }
 if (cur.mode.equals("subtitle")) {
-String emptyTitle = "{"text":""}";
+String emptyTitle = new com.google.gson.JsonObject().toString();
 this.client.getNetworkHandler().sendChatCommand("title " + resolvedTarget + " title " + emptyTitle);
 }
 this.client.getNetworkHandler().sendChatCommand("title " + resolvedTarget + " " + cur.mode + " " + jsonPayload);
