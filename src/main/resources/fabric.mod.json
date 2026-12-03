@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "titleforge",
+  "version": "${version}",
+  "name": "TitleForge",
+  "description": "Visual studio & template manager for /tellraw and /title commands with folders, variables, and history.",
+  "authors": ["Skerate"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.titleforge.TitleForgeClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
